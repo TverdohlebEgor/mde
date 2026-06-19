@@ -1,0 +1,148 @@
+# MDE — Feature Showcase
+
+[MDE]{#58a6ff} is a superset of Markdown designed for mathematical notes.
+This document demonstrates every feature: math, colors, tables, collapsibles,
+interactive graphs, images, video, and rich text formatting.
+
+---
+
+## Typography
+
+Standard Markdown formatting works as expected.
+**Bold** for key terms, *italic* for emphasis, ~~strikethrough~~ for corrections,
+and `inline code` for symbols and expressions.
+
+Color syntax — `[text]{color}` — accepts any CSS value:
+[important]{red}, [definition]{#58a6ff}, [warning]{orange}, [result]{#4caf50}.
+
+> Blockquotes work too. Use them for notes, remarks, or citations that sit
+> apart from the main flow.
+
+Links: [KaTeX docs](https://katex.org) · [Desmos API](https://www.desmos.com/api)
+
+---
+
+## Inline Math
+
+The Pythagorean theorem: $a^2 + b^2 = c^2$.
+
+The normal distribution density: $f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}$.
+
+Euler's identity — perhaps the most beautiful equation in mathematics: $e^{i\pi} + 1 = 0$.
+
+---
+
+## Block Math
+
+The general eigenvalue equation:
+
+$$
+A\mathbf{v} = \lambda\mathbf{v}
+$$
+
+The singular value decomposition of $A \in \mathbb{R}^{m \times n}$:
+
+$$
+A = U \Sigma V^T
+$$
+
+The $p$-norm of a vector $\mathbf{x} \in \mathbb{R}^n$:
+
+$$
+\|\mathbf{x}\|_p = \left(\sum_{i=1}^n |x_i|^p\right)^{1/p}
+$$
+
+---
+
+## Tables
+
+| Norm | Formula | Shape of unit ball | Use case |
+| ---- | ------- | ------------------ | -------- |
+| L1 | $\sum \|x_i\|$ | Diamond | Lasso, sparsity |
+| L2 | $\sqrt{\sum x_i^2}$ | Sphere | Ridge, distances |
+| L∞ | $\max_i \|x_i\|$ | Cube | Chebyshev, minimax |
+
+---
+
+## Lists
+
+Gradient descent update rule requires choosing:
+
+1. A **learning rate** $\alpha$ — controls step size
+2. A **loss function** $\mathcal{L}(\theta)$ — what we minimize
+3. An **initialization** $\theta_0$ — where we start
+
+Common activation functions:
+
+- [ReLU]{red}: $f(x) = \max(0, x)$ — sparse, fast
+- [Sigmoid]{#58a6ff}: $f(x) = \frac{1}{1+e^{-x}}$ — squashes to $(0,1)$
+- [Tanh]{orange}: $f(x) = \tanh(x)$ — squashes to $(-1,1)$
+
+---
+
+## Collapsible: Proof
+
+The diagonalization of $A = Q\Lambda Q^{-1}$ makes computing powers trivial.
+
++++ Proof — Powers of a Diagonalizable Matrix
+We claim $A^k = Q\Lambda^k Q^{-1}$ for all $k \geq 1$.
+
+**Base case** $k=1$: trivially $A = Q\Lambda Q^{-1}$.
+
+**Inductive step** — assume $A^k = Q\Lambda^k Q^{-1}$, then:
+
+$$
+A^{k+1} = A \cdot A^k = (Q\Lambda Q^{-1})(Q\Lambda^k Q^{-1}) = Q\Lambda(Q^{-1}Q)\Lambda^k Q^{-1} = Q\Lambda^{k+1}Q^{-1}
+$$
+
+[Conclusion:]{#4caf50} since $\Lambda$ is diagonal, $\Lambda^k = \text{diag}(\lambda_1^k, \dots, \lambda_n^k)$ — computing $A^k$ reduces to $n$ scalar exponentiations.
++++
+
+---
+
+## Code
+
+Eigendecomposition with NumPy:
+
+```python
+import numpy as np
+
+A = np.array([[4, 1],
+              [2, 3]])
+
+eigenvalues, eigenvectors = np.linalg.eig(A)
+# eigenvalues: [5. 2.]
+# eigenvectors: columns are the eigenvectors
+```
+
+The characteristic polynomial: $\det(A - \lambda I) = (4-\lambda)(3-\lambda) - 2 = \lambda^2 - 7\lambda + 10 = 0$.
+
+---
+
+## Desmos — Interactive
+
+Unit balls $\|\mathbf{x}\|_p = 1$ for varying $p$. Drag the slider to morph between norms — diamond ($p=1$), circle ($p=2$), square ($p \to \infty$):
+
+```desmos
+p = 2
+\left|x\right|^{p}+\left|y\right|^{p}=1
+```
+
+---
+
+## Image
+
+Trigonometric functions — the entries of every rotation matrix.
+[Blue]{#58a6ff} $= \sin(x)$, [orange]{orange} $= \cos(x)$.
+
+![Sine and cosine](sincos.png)
+
+---
+
+## Video
+
+A visual introduction to linear transformations:
+
+```video
+https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1
+```

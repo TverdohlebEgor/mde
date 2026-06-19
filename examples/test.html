@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>test</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+<style>
+  html,body{height:100%;margin:0;padding:0;overflow:hidden;background:#1a1a2e;color:#e0e0e0;font-family:sans-serif;line-height:1.7}
+  a{color:#58a6ff}
+  #slides{display:flex;height:100%;transition:transform .35s ease}
+  .slide{width:100vw;height:100vh;overflow:hidden;flex-shrink:0;box-sizing:border-box;padding:3rem max(3rem,calc((100vw - 720px) / 2)) 4.5rem}
+  #nav{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.8rem;background:rgba(255,255,255,.12);padding:.35rem .9rem;border-radius:99px;z-index:100;user-select:none}
+  #nav button{background:none;border:none;color:#e0e0e0;cursor:pointer;font-size:1.1rem;padding:.1rem .3rem;line-height:1}
+  #nav button:disabled{opacity:.25;cursor:default}
+  #nav span{font-size:.8rem;min-width:3rem;text-align:center}
+  hr{border:none;border-top:1px solid #2a2a4a;margin:2rem 0}
+  pre{background:#16213e;padding:1rem;border-radius:4px;overflow-x:auto}
+  code{background:#16213e;padding:.1em .3em;border-radius:3px;font-size:.9em}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid #2a2a4a;padding:.4rem .8rem;text-align:left}
+  th{background:#0f3460}
+  details{border:1px solid #2a2a4a;border-radius:4px;padding:.5rem 1rem;margin:1rem 0}
+  summary{cursor:pointer;font-weight:bold;padding:.2rem 0}
+  blockquote{border-left:3px solid #2a2a4a;margin:0;padding:.5rem 1rem;color:#a0a0c0}
+  .desmos{width:100%;height:420px;margin:1rem 0}
+  .video-embed{position:relative;padding-top:56.25%;margin:1rem 0;overflow:hidden;border-radius:4px}
+  .video-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  .img-wrap{text-align:center;margin:1.5rem 0}
+  .img-wrap img{max-width:480px;width:100%;cursor:zoom-in;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+  #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;cursor:zoom-out;align-items:center;justify-content:center}
+  #lb.open{display:flex}
+  #lb img{max-width:90%;max-height:90vh;border-radius:4px;box-shadow:0 4px 32px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<h1>Regressione Regolarizzata</h1>
+<p>La regressione regolarizzata aggiunge un termine di penalità alla funzione di costo per controllare la complessità del modello e ridurre l'overfitting.</p>
+<p>Il problema base è minimizzare:</p>
+<div>$$
+\mathcal{L}(\beta) = \|y - X\beta\|^2 + \text{penalità}(\beta)
+$$</div>
+<hr>
+<h2>Ridge Regression (L2)</h2>
+<p>La <strong>Ridge</strong> penalizza la norma L2 dei coefficienti:</p>
+<div>$$
+\mathcal{L}(\beta) = \|y - X\beta\|^2 + \lambda\|\beta\|^2_2 = \sum_{i=1}^n (y_i - x_i^T\beta)^2 + \lambda\sum_{j=1}^p \beta_j^2
+$$</div>
+<p>Ammette una soluzione in forma chiusa:</p>
+<div>$$
+\hat{\beta}_{\text{ridge}} = (X^TX + \lambda I)^{-1} X^Ty
+$$</div>
+<p><span style="color:blue">La penalità L2</span> restringe i coefficienti verso zero ma non li azzera mai esattamente.</p>
+<details>
+<summary>Derivazione della forma chiusa</summary>
+<p>Deriviamo rispetto a $\beta$ e poniamo uguale a zero:</p>
+<div>$$
+\frac{\partial \mathcal{L}}{\partial \beta} = -2X^T(y - X\beta) + 2\lambda\beta = 0
+$$</div>
+<div>$$
+X^Ty = (X^TX + \lambda I)\beta
+$$</div>
+<div>$$
+\hat{\beta} = (X^TX + \lambda I)^{-1}X^Ty
+$$</div>
+<p>La matrice $(X^TX + \lambda I)$ è sempre invertibile per $\lambda &gt; 0$, anche quando $X^TX$ è singolare — questo è uno dei vantaggi chiave della Ridge.</p>
+</details>
+<hr>
+<h2>Lasso (L1)</h2>
+<p>Il <strong>Lasso</strong> usa la norma L1:</p>
+<div>$$
+\mathcal{L}(\beta) = \|y - X\beta\|^2 + \lambda\|\beta\|_1 = \sum_{i=1}^n (y_i - x_i^T\beta)^2 + \lambda\sum_{j=1}^p |\beta_j|
+$$</div>
+<p>Non esiste una forma chiusa per la non differenziabilità di $|\beta_j|$ in zero. Si risolve con algoritmi iterativi come coordinate descent o LARS.</p>
+<p><span style="color:red">La penalità L1</span> produce soluzioni <strong>sparse</strong>: molti coefficienti diventano esattamente zero, effettuando selezione automatica delle feature.</p>
+<hr>
+<h2>Elastic Net</h2>
+<p>L'<strong>Elastic Net</strong> combina L1 e L2 tramite un parametro di mixing $\alpha \in [0,1]$:</p>
+<div>$$
+\mathcal{L}(\beta) = \|y - X\beta\|^2 + \lambda\Big[\alpha\|\beta\|_1 + (1-\alpha)\|\beta\|^2_2\Big]
+$$</div>
+<ul>
+<li>$\alpha = 0$ $\Rightarrow$ Ridge pura</li>
+<li>$\alpha = 1$ $\Rightarrow$ Lasso puro</li>
+<li>$0 &lt; \alpha &lt; 1$ $\Rightarrow$ compromesso tra i due</li>
+</ul>
+<p>Eredita la <span style="color:red">sparsità dal Lasso</span> e la <span style="color:blue">stabilità su feature correlate dalla Ridge</span>.</p>
+<hr>
+<h2>Confronto penalità</h2>
+<p>Le tre penalità su un singolo coefficiente $\beta$. Usa il cursore $\lambda$ per vedere come cambia la forza della regolarizzazione:</p>
+<div id="desmos-0" class="desmos"></div>
+<script>(function(){
+  var e=document.getElementById('desmos-0');
+  var c=Desmos.GraphingCalculator(e,{backgroundColor:'#f0f0f0'});
+  c.setExpression({id:'e0',latex:'\\lambda = 1'});
+  c.setExpression({id:'e1',latex:'y = \\lambda x^{2}'});
+  c.setExpression({id:'e2',latex:'y = \\lambda \\left|x\\right|'});
+  c.setExpression({id:'e3',latex:'y = 0.5\\lambda \\left|x\\right| + 0.5\\lambda x^{2}'});
+})();</script>
+<hr>
+<h2>Regioni di vincolo</h2>
+<p>La geometria spiega perché il Lasso produce sparsità. Le regioni di vincolo sono:</p>
+<ul>
+<li><strong>Ridge</strong>: sfera $\|\beta\|_2^2 \leq t$ — cerchio in 2D</li>
+<li><strong>Lasso</strong>: $\|\beta\|_1 \leq t$ — rombo in 2D (gli angoli cadono sugli assi, quindi $\beta_j = 0$)</li>
+<li><strong>Elastic Net</strong>: forma intermedia</li>
+</ul>
+<p>Usa il cursore $\alpha$ per passare dal cerchio (Ridge, $\alpha=0$) al rombo (Lasso, $\alpha=1$), e $t$ per ridimensionare il budget del vincolo:</p>
+<div id="desmos-1" class="desmos"></div>
+<script>(function(){
+  var e=document.getElementById('desmos-1');
+  var c=Desmos.GraphingCalculator(e,{backgroundColor:'#f0f0f0'});
+  c.setExpression({id:'e0',latex:'t = 2'});
+  c.setExpression({id:'e1',latex:'\\alpha = 0.5'});
+  c.setExpression({id:'e2',latex:'\\alpha \\left(\\left|x\\right| + \\left|y\\right|\\right) + \\left(1-\\alpha\\right)\\left(x^{2} + y^{2}\\right) = t'});
+})();</script>
+<hr>
+<h2>Confronto</h2>
+<table>
+<thead>
+<tr><th>Proprietà</th><th>Ridge</th><th>Lasso</th><th>Elastic Net</th></tr>
+</thead>
+<tbody>
+<tr><td>Penalità</td><td>L2</td><td>L1</td><td>L1 + L2</td></tr>
+<tr><td>Forma chiusa</td><td>Sì</td><td>No</td><td>No</td></tr>
+<tr><td>Sparsità</td><td>No</td><td>Sì</td><td>Sì</td></tr>
+<tr><td>Feature correlate</td><td>Stabile</td><td>Instabile</td><td>Stabile</td></tr>
+<tr><td>Iperparametri</td><td>$\lambda$</td><td>$\lambda$</td><td>$\lambda$, $\alpha$</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>Test immagine</h2>
+<p>Immagine locale incorporata come base64 (standalone):</p>
+<p><div class="img-wrap"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAA8CAIAAAAiz+n/AAABvklEQVR4nO3Q0UYEAAAAwZMkSUqSJClJkqQkSRJJkqxIkiSRJEkiSU4SSZIkkiRJJEmSSJIkkSRJIkmSRJIkieozetgvGCbwQ+CbkC9CPwn7IPydiDciX4l6IeaZ2CfiHol/IOGexDuSbkm+IfWatCvSL8m4IPOcrDOyT8k5Ie+Y/CMKDik8oGif4j1KdindoWyb8i0qNqncoGqd6jVYpWaF2mXqlqhfpGGBxnma5miepWWG1mnapmifpGOCznG6xugepWeE3mH6hugfZCBIcIDBfob6GO5lpIfRbsa6GO9kooPJdqbamG5lpoXZZuaamG9koYHFepbqWK5lpebPZ62a9So2KtmsYKuc7TJ2StktYa+Y/SIOCjks4Cif41xOcjjN5iyL80wuMrhM5yqN6xRukrlN4i6R+wQe4nmM4ymW52heoniN5C2C93A+wvgM5SuE74DRRhtttNFGG2200UYbbbTRRhtttNFGG2200UYbbbTRRhtttNFGG2200UYbbbTRRhtttNFGG2200UYbbbTRRhtttNFGG2200UYbbbTRRhtttNFGG2200UYbbbTRRhtttNFGG2200Ub/r+hft8q2rfNNAhsAAAAASUVORK5CYII=" alt="Gradiente rosso-blu"></div></p>
+<hr>
+<h2>Test video</h2>
+<p>Video YouTube incorporato:</p>
+<div class="video-embed">
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
+</div>
+<div id="lb"><img alt=""></div>
+<script>
+window.addEventListener('load',function(){
+  var body=document.body;
+  var lb=document.getElementById('lb');
+  var H=window.innerHeight;
+  var elems=Array.from(body.children).filter(function(el){return el!==lb;});
+  var wrap=document.createElement('div');
+  wrap.id='slides';
+  body.insertBefore(wrap,lb);
+  function newSlide(){
+    var s=document.createElement('div');
+    s.className='slide';
+    wrap.appendChild(s);
+    return s;
+  }
+  var slide=newSlide();
+  var MIN_AFTER=Math.max(120,H*0.20);
+  elems.forEach(function(el){
+    var wasEmpty=(slide.children.length===0);
+    var isH=/^H[1-6]$/.test(el.tagName);
+    slide.appendChild(el);
+    var hardOver=slide.scrollHeight>H;
+    var tooTight=isH&&!hardOver&&!wasEmpty&&(H-slide.scrollHeight<MIN_AFTER);
+    if((hardOver||tooTight)&&!wasEmpty){
+      slide.removeChild(el);
+      if(hardOver&&!isH){
+        var last=slide.lastElementChild;
+        if(last&&/^H[1-6]$/.test(last.tagName)){
+          slide.removeChild(last);
+          slide=newSlide();
+          slide.appendChild(last);
+          slide.appendChild(el);
+          return;
+        }
+      }
+      slide=newSlide();
+      slide.appendChild(el);
+    }
+  });
+  var total=wrap.querySelectorAll('.slide').length,cur=0;
+  var nav=document.createElement('div');
+  nav.id='nav';
+  nav.innerHTML='<button id="pv">&#8592;</button>'
+               +'<span id="ind"></span>'
+               +'<button id="nx">&#8594;</button>';
+  body.appendChild(nav);
+  function goTo(n){
+    cur=Math.max(0,Math.min(n,total-1));
+    wrap.style.transform='translateX(-'+(cur*100)+'vw)';
+    document.getElementById('ind').textContent=(cur+1)+' / '+total;
+    document.getElementById('pv').disabled=(cur===0);
+    document.getElementById('nx').disabled=(cur===total-1);
+  }
+  document.getElementById('pv').addEventListener('click',function(){goTo(cur-1);});
+  document.getElementById('nx').addEventListener('click',function(){goTo(cur+1);});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')goTo(cur+1);
+    if(e.key==='ArrowLeft' ||e.key==='ArrowUp')  goTo(cur-1);
+  });
+  goTo(0);
+  var li=lb.querySelector('img');
+  document.querySelectorAll('.img-wrap img').forEach(function(img){
+    img.addEventListener('click',function(){
+      li.src=this.src;lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('open');});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+# Regressione Regolarizzata
+
+La regressione regolarizzata aggiunge un termine di penalità alla funzione di costo per controllare la complessità del modello e ridurre l'overfitting.
+
+Il problema base è minimizzare:
+
+$$
+\mathcal{L}(\beta) = \|y - X\beta\|^2 + \text{penalità}(\beta)
+$$
+
+---
+
+## Ridge Regression (L2)
+
+La **Ridge** penalizza la norma L2 dei coefficienti:
+
+$$
+\mathcal{L}(\beta) = \|y - X\beta\|^2 + \lambda\|\beta\|^2_2 = \sum_{i=1}^n (y_i - x_i^T\beta)^2 + \lambda\sum_{j=1}^p \beta_j^2
+$$
+
+Ammette una soluzione in forma chiusa:
+
+$$
+\hat{\beta}_{\text{ridge}} = (X^TX + \lambda I)^{-1} X^Ty
+$$
+
+[La penalità L2]{blue} restringe i coefficienti verso zero ma non li azzera mai esattamente.
+
++++ Derivazione della forma chiusa
+Deriviamo rispetto a $\beta$ e poniamo uguale a zero:
+
+$$
+\frac{\partial \mathcal{L}}{\partial \beta} = -2X^T(y - X\beta) + 2\lambda\beta = 0
+$$
+
+$$
+X^Ty = (X^TX + \lambda I)\beta
+$$
+
+$$
+\hat{\beta} = (X^TX + \lambda I)^{-1}X^Ty
+$$
+
+La matrice $(X^TX + \lambda I)$ è sempre invertibile per $\lambda > 0$, anche quando $X^TX$ è singolare — questo è uno dei vantaggi chiave della Ridge.
++++
+
+---
+
+## Lasso (L1)
+
+Il **Lasso** usa la norma L1:
+
+$$
+\mathcal{L}(\beta) = \|y - X\beta\|^2 + \lambda\|\beta\|_1 = \sum_{i=1}^n (y_i - x_i^T\beta)^2 + \lambda\sum_{j=1}^p |\beta_j|
+$$
+
+Non esiste una forma chiusa per la non differenziabilità di $|\beta_j|$ in zero. Si risolve con algoritmi iterativi come coordinate descent o LARS.
+
+[La penalità L1]{red} produce soluzioni **sparse**: molti coefficienti diventano esattamente zero, effettuando selezione automatica delle feature.
+
+---
+
+## Elastic Net
+
+L'**Elastic Net** combina L1 e L2 tramite un parametro di mixing $\alpha \in [0,1]$:
+
+$$
+\mathcal{L}(\beta) = \|y - X\beta\|^2 + \lambda\Big[\alpha\|\beta\|_1 + (1-\alpha)\|\beta\|^2_2\Big]
+$$
+
+- $\alpha = 0$ $\Rightarrow$ Ridge pura
+- $\alpha = 1$ $\Rightarrow$ Lasso puro
+- $0 < \alpha < 1$ $\Rightarrow$ compromesso tra i due
+
+Eredita la [sparsità dal Lasso]{red} e la [stabilità su feature correlate dalla Ridge]{blue}.
+
+---
+
+## Confronto penalità
+
+Le tre penalità su un singolo coefficiente $\beta$. Usa il cursore $\lambda$ per vedere come cambia la forza della regolarizzazione:
+
+```desmos
+\lambda = 1
+y = \lambda x^{2}
+y = \lambda \left|x\right|
+y = 0.5\lambda \left|x\right| + 0.5\lambda x^{2}
+```
+
+---
+
+## Regioni di vincolo
+
+La geometria spiega perché il Lasso produce sparsità. Le regioni di vincolo sono:
+
+- **Ridge**: sfera $\|\beta\|_2^2 \leq t$ — cerchio in 2D
+- **Lasso**: $\|\beta\|_1 \leq t$ — rombo in 2D (gli angoli cadono sugli assi, quindi $\beta_j = 0$)
+- **Elastic Net**: forma intermedia
+
+Usa il cursore $\alpha$ per passare dal cerchio (Ridge, $\alpha=0$) al rombo (Lasso, $\alpha=1$), e $t$ per ridimensionare il budget del vincolo:
+
+```desmos
+t = 2
+\alpha = 0.5
+\alpha \left(\left|x\right| + \left|y\right|\right) + \left(1-\alpha\right)\left(x^{2} + y^{2}\right) = t
+```
+
+---
+
+## Confronto
+
+| Proprietà         | Ridge      | Lasso      | Elastic Net        |
+| ----------------- | ---------- | ---------- | ------------------ |
+| Penalità          | L2         | L1         | L1 + L2            |
+| Forma chiusa      | Sì         | No         | No                 |
+| Sparsità          | No         | Sì         | Sì                 |
+| Feature correlate | Stabile    | Instabile  | Stabile            |
+| Iperparametri     | $\lambda$  | $\lambda$  | $\lambda$, $\alpha$ |
+
+---
+
+## Test immagine
+
+Immagine locale incorporata come base64 (standalone):
+
+![Gradiente rosso-blu](gradient.png)
+
+---
+
+## Test video
+
+Video YouTube incorporato:
+
+```video
+https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1
+```

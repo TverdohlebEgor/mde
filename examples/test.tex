@@ -1,0 +1,107 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage[normalem]{ulem}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{a4paper, margin=2.5cm}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single,backgroundcolor=\color{gray!10}}
+\title{test}
+\date{}
+\begin{document}
+\maketitle
+\section{Regressione Regolarizzata}
+La regressione regolarizzata aggiunge un termine di penalità alla funzione di costo per controllare la complessità del modello e ridurre l'overfitting.
+Il problema base è minimizzare:
+\[
+\mathcal{L}(\beta) = \|y - X\beta\|^2 + \text{penalità}(\beta)
+\]
+\noindent\rule{\linewidth}{0.4pt}
+\subsection{Ridge Regression (L2)}
+La \textbf{Ridge} penalizza la norma L2 dei coefficienti:
+\[
+\mathcal{L}(\beta) = \|y - X\beta\|^2 + \lambda\|\beta\|^2_2 = \sum_{i=1}^n (y_i - x_i^T\beta)^2 + \lambda\sum_{j=1}^p \beta_j^2
+\]
+Ammette una soluzione in forma chiusa:
+\[
+\hat{\beta}_{\text{ridge}} = (X^TX + \lambda I)^{-1} X^Ty
+\]
+\textcolor{blue}{La penalità L2} restringe i coefficienti verso zero ma non li azzera mai esattamente.
+\medskip
+\noindent\textbf{Derivazione della forma chiusa}
+{\small
+\begin{quote}
+Deriviamo rispetto a $\beta$ e poniamo uguale a zero:
+\[
+\frac{\partial \mathcal{L}}{\partial \beta} = -2X^T(y - X\beta) + 2\lambda\beta = 0
+\]
+\[
+X^Ty = (X^TX + \lambda I)\beta
+\]
+\[
+\hat{\beta} = (X^TX + \lambda I)^{-1}X^Ty
+\]
+La matrice $(X^TX + \lambda I)$ è sempre invertibile per $\lambda > 0$, anche quando $X^TX$ è singolare — questo è uno dei vantaggi chiave della Ridge.
+\end{quote}
+}
+\medskip
+\noindent\rule{\linewidth}{0.4pt}
+\subsection{Lasso (L1)}
+Il \textbf{Lasso} usa la norma L1:
+\[
+\mathcal{L}(\beta) = \|y - X\beta\|^2 + \lambda\|\beta\|_1 = \sum_{i=1}^n (y_i - x_i^T\beta)^2 + \lambda\sum_{j=1}^p |\beta_j|
+\]
+Non esiste una forma chiusa per la non differenziabilità di $|\beta_j|$ in zero. Si risolve con algoritmi iterativi come coordinate descent o LARS.
+\textcolor{red}{La penalità L1} produce soluzioni \textbf{sparse}: molti coefficienti diventano esattamente zero, effettuando selezione automatica delle feature.
+\noindent\rule{\linewidth}{0.4pt}
+\subsection{Elastic Net}
+L'\textbf{Elastic Net} combina L1 e L2 tramite un parametro di mixing $\alpha \in [0,1]$:
+\[
+\mathcal{L}(\beta) = \|y - X\beta\|^2 + \lambda\Big[\alpha\|\beta\|_1 + (1-\alpha)\|\beta\|^2_2\Big]
+\]
+\begin{itemize}
+  \item $\alpha = 0$ $\Rightarrow$ Ridge pura
+  \item $\alpha = 1$ $\Rightarrow$ Lasso puro
+  \item $0 < \alpha < 1$ $\Rightarrow$ compromesso tra i due
+\end{itemize}
+Eredita la \textcolor{red}{sparsità dal Lasso} e la \textcolor{blue}{stabilità su feature correlate dalla Ridge}.
+\noindent\rule{\linewidth}{0.4pt}
+\subsection{Confronto penalità}
+Le tre penalità su un singolo coefficiente $\beta$. Usa il cursore $\lambda$ per vedere come cambia la forza della regolarizzazione:
+\begin{center}
+\textit{[Grafico Desmos interattivo — disponibile solo nella versione HTML]}
+\end{center}
+\noindent\rule{\linewidth}{0.4pt}
+\subsection{Regioni di vincolo}
+La geometria spiega perché il Lasso produce sparsità. Le regioni di vincolo sono:
+\begin{itemize}
+  \item \textbf{Ridge}: sfera $\|\beta\|_2^2 \leq t$ — cerchio in 2D
+  \item \textbf{Lasso}: $\|\beta\|_1 \leq t$ — rombo in 2D (gli angoli cadono sugli assi, quindi $\beta_j = 0$)
+  \item \textbf{Elastic Net}: forma intermedia
+\end{itemize}
+Usa il cursore $\alpha$ per passare dal cerchio (Ridge, $\alpha=0$) al rombo (Lasso, $\alpha=1$), e $t$ per ridimensionare il budget del vincolo:
+\begin{center}
+\textit{[Grafico Desmos interattivo — disponibile solo nella versione HTML]}
+\end{center}
+\noindent\rule{\linewidth}{0.4pt}
+\subsection{Confronto}
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Proprietà} & \textbf{Ridge} & \textbf{Lasso} & \textbf{Elastic Net} \\
+\hline
+Penalità & L2 & L1 & L1 + L2 \\
+Forma chiusa & Sì & No & No \\
+Sparsità & No & Sì & Sì \\
+Feature correlate & Stabile & Instabile & Stabile \\
+Iperparametri & $\lambda$ & $\lambda$ & $\lambda$, $\alpha$ \\
+\hline
+\end{tabular}
+\end{center}
+\end{document}

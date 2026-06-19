@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>showcase</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+<script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+<style>
+  html,body{height:100%;margin:0;padding:0;overflow:hidden;background:#1a1a2e;color:#e0e0e0;font-family:sans-serif;line-height:1.7}
+  a{color:#58a6ff}
+  #slides{display:flex;height:100%;transition:transform .35s ease}
+  .slide{width:100vw;height:100vh;overflow:hidden;flex-shrink:0;box-sizing:border-box;padding:3rem max(3rem,calc((100vw - 720px) / 2)) 4.5rem}
+  #nav{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.8rem;background:rgba(255,255,255,.12);padding:.35rem .9rem;border-radius:99px;z-index:100;user-select:none}
+  #nav button{background:none;border:none;color:#e0e0e0;cursor:pointer;font-size:1.1rem;padding:.1rem .3rem;line-height:1}
+  #nav button:disabled{opacity:.25;cursor:default}
+  #nav span{font-size:.8rem;min-width:3rem;text-align:center}
+  hr{border:none;border-top:1px solid #2a2a4a;margin:2rem 0}
+  pre{background:#16213e;padding:1rem;border-radius:4px;overflow-x:auto}
+  code{background:#16213e;padding:.1em .3em;border-radius:3px;font-size:.9em}
+  pre code{background:none;padding:0}
+  table{border-collapse:collapse;width:100%}
+  th,td{border:1px solid #2a2a4a;padding:.4rem .8rem;text-align:left}
+  th{background:#0f3460}
+  details{border:1px solid #2a2a4a;border-radius:4px;padding:.5rem 1rem;margin:1rem 0}
+  summary{cursor:pointer;font-weight:bold;padding:.2rem 0}
+  blockquote{border-left:3px solid #2a2a4a;margin:0;padding:.5rem 1rem;color:#a0a0c0}
+  .desmos{width:100%;height:420px;margin:1rem 0}
+  .video-embed{position:relative;padding-top:56.25%;margin:1rem 0;overflow:hidden;border-radius:4px}
+  .video-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+  .img-wrap{text-align:center;margin:1.5rem 0}
+  .img-wrap img{max-width:480px;width:100%;cursor:zoom-in;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+  #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;cursor:zoom-out;align-items:center;justify-content:center}
+  #lb.open{display:flex}
+  #lb img{max-width:90%;max-height:90vh;border-radius:4px;box-shadow:0 4px 32px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<h1>MDE — Feature Showcase</h1>
+<p><span style="color:#58a6ff">MDE</span> is a superset of Markdown designed for mathematical notes. This document demonstrates every feature: math, colors, tables, collapsibles, interactive graphs, images, video, and rich text formatting.</p>
+<hr>
+<h2>Typography</h2>
+<p>Standard Markdown formatting works as expected. <strong>Bold</strong> for key terms, <em>italic</em> for emphasis, <del>strikethrough</del> for corrections, and <code>inline code</code> for symbols and expressions.</p>
+<p>Color syntax — <code>[text]{color}</code> — accepts any CSS value: <span style="color:red">important</span>, <span style="color:#58a6ff">definition</span>, <span style="color:orange">warning</span>, <span style="color:#4caf50">result</span>.</p>
+<blockquote>
+Blockquotes work too. Use them for notes, remarks, or citations that sit
+apart from the main flow.
+</blockquote>
+<p>Links: <a href="https://katex.org">KaTeX docs</a> · <a href="https://www.desmos.com/api">Desmos API</a></p>
+<hr>
+<h2>Inline Math</h2>
+<p>The Pythagorean theorem: $a^2 + b^2 = c^2$.</p>
+<p>The normal distribution density: $f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}$.</p>
+<p>Euler's identity — perhaps the most beautiful equation in mathematics: $e^{i\pi} + 1 = 0$.</p>
+<hr>
+<h2>Block Math</h2>
+<p>The general eigenvalue equation:</p>
+<div>$$
+A\mathbf{v} = \lambda\mathbf{v}
+$$</div>
+<p>The singular value decomposition of $A \in \mathbb{R}^{m \times n}$:</p>
+<div>$$
+A = U \Sigma V^T
+$$</div>
+<p>The $p$-norm of a vector $\mathbf{x} \in \mathbb{R}^n$:</p>
+<div>$$
+\|\mathbf{x}\|_p = \left(\sum_{i=1}^n |x_i|^p\right)^{1/p}
+$$</div>
+<hr>
+<h2>Tables</h2>
+<table>
+<thead>
+<tr><th>Norm</th><th>Formula</th><th>Shape of unit ball</th><th>Use case</th></tr>
+</thead>
+<tbody>
+<tr><td>L1</td><td>$\sum \</td><td>x_i\</td><td>$</td><td>Diamond</td><td>Lasso, sparsity</td></tr>
+<tr><td>L2</td><td>$\sqrt{\sum x_i^2}$</td><td>Sphere</td><td>Ridge, distances</td></tr>
+<tr><td>L∞</td><td>$\max_i \</td><td>x_i\</td><td>$</td><td>Cube</td><td>Chebyshev, minimax</td></tr>
+</tbody>
+</table>
+<hr>
+<h2>Lists</h2>
+<p>Gradient descent update rule requires choosing:</p>
+<ol>
+<li>A <strong>learning rate</strong> $\alpha$ — controls step size</li>
+<li>A <strong>loss function</strong> $\mathcal{L}(\theta)$ — what we minimize</li>
+<li>An <strong>initialization</strong> $\theta_0$ — where we start</li>
+</ol>
+<p>Common activation functions:</p>
+<ul>
+<li><span style="color:red">ReLU</span>: $f(x) = \max(0, x)$ — sparse, fast</li>
+<li><span style="color:#58a6ff">Sigmoid</span>: $f(x) = \frac{1}{1+e^{-x}}$ — squashes to $(0,1)$</li>
+<li><span style="color:orange">Tanh</span>: $f(x) = \tanh(x)$ — squashes to $(-1,1)$</li>
+</ul>
+<hr>
+<h2>Collapsible: Proof</h2>
+<p>The diagonalization of $A = Q\Lambda Q^{-1}$ makes computing powers trivial.</p>
+<details>
+<summary>Proof — Powers of a Diagonalizable Matrix</summary>
+<p>We claim $A^k = Q\Lambda^k Q^{-1}$ for all $k \geq 1$.</p>
+<p><strong>Base case</strong> $k=1$: trivially $A = Q\Lambda Q^{-1}$.</p>
+<p><strong>Inductive step</strong> — assume $A^k = Q\Lambda^k Q^{-1}$, then:</p>
+<div>$$
+A^{k+1} = A \cdot A^k = (Q\Lambda Q^{-1})(Q\Lambda^k Q^{-1}) = Q\Lambda(Q^{-1}Q)\Lambda^k Q^{-1} = Q\Lambda^{k+1}Q^{-1}
+$$</div>
+<p><span style="color:#4caf50">Conclusion:</span> since $\Lambda$ is diagonal, $\Lambda^k = \text{diag}(\lambda_1^k, \dots, \lambda_n^k)$ — computing $A^k$ reduces to $n$ scalar exponentiations.</p>
+</details>
+<hr>
+<h2>Code</h2>
+<p>Eigendecomposition with NumPy:</p>
+<pre><code class="language-python">import numpy as np
+
+A = np.array([[4, 1],
+              [2, 3]])
+
+eigenvalues, eigenvectors = np.linalg.eig(A)
+# eigenvalues: [5. 2.]
+# eigenvectors: columns are the eigenvectors
+</code></pre>
+<p>The characteristic polynomial: $\det(A - \lambda I) = (4-\lambda)(3-\lambda) - 2 = \lambda^2 - 7\lambda + 10 = 0$.</p>
+<hr>
+<h2>Desmos — Interactive</h2>
+<p>Unit balls $\|\mathbf{x}\|_p = 1$ for varying $p$. Drag the slider to morph between norms — diamond ($p=1$), circle ($p=2$), square ($p \to \infty$):</p>
+<div id="desmos-0" class="desmos"></div>
+<script>(function(){
+  var e=document.getElementById('desmos-0');
+  var c=Desmos.GraphingCalculator(e,{backgroundColor:'#f0f0f0'});
+  c.setExpression({id:'e0',latex:'p = 2'});
+  c.setExpression({id:'e1',latex:'\\left|x\\right|^{p}+\\left|y\\right|^{p}=1'});
+})();</script>
+<hr>
+<h2>Image</h2>
+<p>Trigonometric functions — the entries of every rotation matrix. <span style="color:#58a6ff">Blue</span> $= \sin(x)$, <span style="color:orange">orange</span> $= \cos(x)$.</p>
+<p><div class="img-wrap"><img src="data:image/png;base64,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" alt="Sine and cosine"></div></p>
+<hr>
+<h2>Video</h2>
+<p>A visual introduction to linear transformations:</p>
+<div class="video-embed">
+<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe>
+</div>
+<div id="lb"><img alt=""></div>
+<script>
+window.addEventListener('load',function(){
+  var body=document.body;
+  var lb=document.getElementById('lb');
+  var H=window.innerHeight;
+  var elems=Array.from(body.children).filter(function(el){return el!==lb;});
+  var wrap=document.createElement('div');
+  wrap.id='slides';
+  body.insertBefore(wrap,lb);
+  function newSlide(){
+    var s=document.createElement('div');
+    s.className='slide';
+    wrap.appendChild(s);
+    return s;
+  }
+  var slide=newSlide();
+  var MIN_AFTER=Math.max(120,H*0.20);
+  elems.forEach(function(el){
+    var wasEmpty=(slide.children.length===0);
+    var isH=/^H[1-6]$/.test(el.tagName);
+    slide.appendChild(el);
+    var hardOver=slide.scrollHeight>H;
+    var tooTight=isH&&!hardOver&&!wasEmpty&&(H-slide.scrollHeight<MIN_AFTER);
+    if((hardOver||tooTight)&&!wasEmpty){
+      slide.removeChild(el);
+      if(hardOver&&!isH){
+        var last=slide.lastElementChild;
+        if(last&&/^H[1-6]$/.test(last.tagName)){
+          slide.removeChild(last);
+          slide=newSlide();
+          slide.appendChild(last);
+          slide.appendChild(el);
+          return;
+        }
+      }
+      slide=newSlide();
+      slide.appendChild(el);
+    }
+  });
+  var total=wrap.querySelectorAll('.slide').length,cur=0;
+  var nav=document.createElement('div');
+  nav.id='nav';
+  nav.innerHTML='<button id="pv">&#8592;</button>'
+               +'<span id="ind"></span>'
+               +'<button id="nx">&#8594;</button>';
+  body.appendChild(nav);
+  function goTo(n){
+    cur=Math.max(0,Math.min(n,total-1));
+    wrap.style.transform='translateX(-'+(cur*100)+'vw)';
+    document.getElementById('ind').textContent=(cur+1)+' / '+total;
+    document.getElementById('pv').disabled=(cur===0);
+    document.getElementById('nx').disabled=(cur===total-1);
+  }
+  document.getElementById('pv').addEventListener('click',function(){goTo(cur-1);});
+  document.getElementById('nx').addEventListener('click',function(){goTo(cur+1);});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')goTo(cur+1);
+    if(e.key==='ArrowLeft' ||e.key==='ArrowUp')  goTo(cur-1);
+  });
+  goTo(0);
+  var li=lb.querySelector('img');
+  document.querySelectorAll('.img-wrap img').forEach(function(img){
+    img.addEventListener('click',function(){
+      li.src=this.src;lb.classList.add('open');
+    });
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('open');});
+});
+</script>
+</body>
+</html>
